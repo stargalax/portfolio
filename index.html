@@ -682,17 +682,17 @@
                 <div class="row-meta">Published · GitHub Actions Marketplace</div>
             </a>
 
-            <a class="project-row" tabindex="0" href="https://stargalax.github.io/mlviz/" target="_blank"
-                rel="noopener noreferrer" data-index="02 / 07" data-title="MLViz"
-                data-url="https://stargalax.github.io/mlviz/" data-repo="https://github.com/stargalax/mlviz"
-                data-desc="An interactive web app that visualizes fundamental machine learning algorithms with dynamic animations, built to make algorithm behavior easier to understand."
-                data-tags="HTML,CSS,JavaScript" data-preview="preview-mlviz">
+            <a class="project-row" tabindex="0" href="https://tickoff-6ba30.web.app/" target="_blank"
+                rel="noopener noreferrer" data-index="02 / 07" data-title="TickOff"
+                data-url="https://tickoff-6ba30.web.app/" data-url-label="Open live demo →"
+                data-desc="A real-time shared checklist for group errands. Start a session, share a six-character code, and everyone sees items get ticked off live, along with who ticked them and who’s in the list right now. Lists expire after a week."
+                data-tags="JavaScript,Firebase,Firestore,HTML/CSS" data-preview="preview-tickoff">
                 <div class="row-cursor"></div>
                 <div class="row-top">
                     <span class="row-index">02</span>
-                    <span class="row-title">MLViz</span>
+                    <span class="row-title">TickOff</span>
                 </div>
-                <div class="row-meta">Live demo · GitHub Pages</div>
+                <div class="row-meta">Live demo · Firebase</div>
             </a>
 
             <a class="project-row" tabindex="0" href="https://github.com/stargalax/resume-verification-system-using-RAG"
@@ -736,10 +736,9 @@
                 <div class="row-meta">Streamlit app · takes a moment to wake up</div>
             </a>
 
-            <a class="project-row" tabindex="0" href="https://sentiment-analysis-of-voice-input.streamlit.app/"
-                target="_blank" rel="noopener noreferrer" data-index="06 / 07"
-                data-title="Sentiment Analysis of Voice Input"
-                data-url="https://sentiment-analysis-of-voice-input.streamlit.app/"
+            <a class="project-row" tabindex="0" href="https://voice-emotion-assistant.vercel.app/" target="_blank"
+                rel="noopener noreferrer" data-index="06 / 07" data-title="Sentiment Analysis of Voice Input"
+                data-url="https://voice-emotion-assistant.vercel.app/"
                 data-desc="A real-time voice emotion and sentiment analysis tool — records audio, transcribes it, then classifies emotional tone with NLP. Evolved from a CLI prototype into an interactive Streamlit app, inspired by a concept from the LTIMindtree pre-placement talk at RIT Chennai."
                 data-tags="Python,Speech-to-Text,NLP,Streamlit" data-preview="preview-sentiment" data-prewarm="true">
                 <div class="row-cursor"></div>
@@ -793,19 +792,53 @@
             <text x="28" y="150" font-family="monospace" font-size="11" fill="#A6491F">published → github
                 marketplace</text>
         </symbol>
-        <symbol id="preview-mlviz" viewBox="0 0 320 200">
+        <symbol id="preview-tickoff" viewBox="0 0 320 200">
             <rect width="320" height="200" fill="#F5F0E4" />
-            <rect x="24" y="24" width="272" height="26" rx="4" fill="#221F19" opacity="0.08" />
-            <circle cx="70" cy="120" r="7" fill="#8A6D3B" />
-            <circle cx="95" cy="100" r="7" fill="#8A6D3B" />
-            <circle cx="60" cy="150" r="7" fill="#8A6D3B" />
-            <circle cx="200" cy="90" r="7" fill="#4B5842" />
-            <circle cx="225" cy="120" r="7" fill="#4B5842" />
-            <circle cx="250" cy="80" r="7" fill="#4B5842" />
-            <circle cx="150" cy="160" r="7" fill="#A6491F" />
-            <circle cx="175" cy="175" r="7" fill="#A6491F" />
-            <circle cx="80" cy="128" r="34" fill="none" stroke="#8A6D3B" stroke-width="1.5" opacity="0.5" />
-            <circle cx="225" cy="97" r="34" fill="none" stroke="#4B5842" stroke-width="1.5" opacity="0.5" />
+
+            <!-- header: session code + presence -->
+            <text x="24" y="34" font-family="monospace" font-size="16" font-weight="700" letter-spacing="2"
+                fill="#221F19">ABCDEF</text>
+            <circle cx="228" cy="30" r="3.5" fill="#4B5842" />
+            <text x="296" y="34" font-family="monospace" font-size="10" text-anchor="end" fill="#5B5645">3 here
+                now</text>
+
+            <!-- who's here -->
+            <rect x="24" y="46" width="70" height="18" rx="9" fill="none" stroke="#8A6D3B" />
+            <text x="59" y="58" font-family="monospace" font-size="9" text-anchor="middle" fill="#221F19">Sam
+                (you)</text>
+            <rect x="100" y="46" width="34" height="18" rx="9" fill="none" stroke="#C9BFA4" />
+            <text x="117" y="58" font-family="monospace" font-size="9" text-anchor="middle" fill="#221F19">Ali</text>
+            <rect x="140" y="46" width="42" height="18" rx="9" fill="none" stroke="#C9BFA4" />
+            <text x="161" y="58" font-family="monospace" font-size="9" text-anchor="middle" fill="#221F19">Priya</text>
+
+            <!-- row 1: ticked by Ali -->
+            <rect x="24" y="80" width="12" height="12" rx="2" fill="#4B5842" />
+            <path d="M27 86 l3 3 l5 -6" fill="none" stroke="#F5F0E4" stroke-width="1.6" />
+            <text x="46" y="90" font-family="Inter,sans-serif" font-size="12" fill="#221F19" opacity="0.5">Milk</text>
+            <line x1="46" y1="86" x2="72" y2="86" stroke="#221F19" opacity="0.5" />
+            <text x="296" y="90" font-family="monospace" font-size="9" text-anchor="end" fill="#4B5842">Ali</text>
+            <line x1="24" y1="100" x2="296" y2="100" stroke="#C9BFA4" />
+
+            <!-- row 2: ticked by you -->
+            <rect x="24" y="106" width="12" height="12" rx="2" fill="#4B5842" />
+            <path d="M27 112 l3 3 l5 -6" fill="none" stroke="#F5F0E4" stroke-width="1.6" />
+            <text x="46" y="116" font-family="Inter,sans-serif" font-size="12" fill="#221F19" opacity="0.5">Eggs</text>
+            <line x1="46" y1="112" x2="74" y2="112" stroke="#221F19" opacity="0.5" />
+            <text x="296" y="116" font-family="monospace" font-size="9" text-anchor="end" fill="#4B5842">you</text>
+            <line x1="24" y1="126" x2="296" y2="126" stroke="#C9BFA4" />
+
+            <!-- row 3: open -->
+            <rect x="24.5" y="132.5" width="11" height="11" rx="2" fill="none" stroke="#221F19" opacity="0.6" />
+            <text x="46" y="142" font-family="Inter,sans-serif" font-size="12" fill="#221F19">Bread</text>
+            <line x1="24" y1="152" x2="296" y2="152" stroke="#C9BFA4" />
+
+            <!-- row 4: open -->
+            <rect x="24.5" y="158.5" width="11" height="11" rx="2" fill="none" stroke="#221F19" opacity="0.6" />
+            <text x="46" y="168" font-family="Inter,sans-serif" font-size="12" fill="#221F19">Tomatoes</text>
+
+            <!-- progress -->
+            <rect x="24" y="186" width="272" height="4" rx="2" fill="#221F19" opacity="0.12" />
+            <rect x="24" y="186" width="136" height="4" rx="2" fill="#4B5842" />
         </symbol>
         <symbol id="preview-resume" viewBox="0 0 320 200">
             <rect width="320" height="200" fill="#F5F0E4" />
