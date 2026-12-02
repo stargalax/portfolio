@@ -77,18 +77,154 @@
             text-transform: uppercase;
             color: var(--ink-soft);
             display: flex;
-            gap: 24px;
+            gap: 28px;
         }
 
         .topbar nav a {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 4px;
             text-decoration: none;
-            border-bottom: 1px solid transparent;
-            transition: border-color .2s, color .2s;
+            color: inherit;
+            border-bottom: none;
         }
 
-        .topbar nav a:hover {
+        /* The actual word */
+        .topbar nav a span {
+            position: relative;
+            z-index: 2;
+            transition: color .2s ease;
+        }
+
+        /* Hand-drawn scribble around the word */
+        .topbar nav a::before {
+            content: '';
+            position: absolute;
+            z-index: 1;
+            left: -5px;
+            right: -5px;
+            top: 1px;
+            bottom: 1px;
+
+            border: 1.5px solid var(--brass);
+            border-radius: 47% 53% 49% 51% / 54% 46% 55% 45%;
+
+            opacity: 0;
+            transform: rotate(-2deg) scale(.82);
+            transition:
+                opacity .18s ease,
+                transform .22s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        /* Second imperfect stroke = scribbled feeling */
+        .topbar nav a span::before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            left: -7px;
+            right: -7px;
+            top: -3px;
+            bottom: -3px;
+
+            border: 1px solid var(--brass);
+            border-radius: 53% 47% 55% 45% / 46% 54% 48% 52%;
+
+            opacity: 0;
+            transform: rotate(2deg) scale(.9);
+            transition:
+                opacity .2s ease,
+                transform .25s ease;
+        }
+
+        /* Little bubble underneath */
+        .topbar nav a::after {
+            content: attr(data-bubble);
+
+            position: absolute;
+            z-index: 5;
+            top: calc(100% + 10px);
+            left: 50%;
+
+            width: max-content;
+            max-width: 210px;
+
+            padding: 7px 10px;
+
+            background: var(--ink);
+            color: var(--paper);
+
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 500;
+            line-height: 1.35;
+            letter-spacing: 0.01em;
+            text-transform: none;
+            text-align: center;
+
+            border-radius: 5px;
+
+            opacity: 0;
+            pointer-events: none;
+
+            transform:
+                translate(-50%, -5px) rotate(-1deg) scale(.92);
+
+            transition:
+                opacity .18s ease,
+                transform .22s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        /* Tiny speech-bubble tail */
+        .topbar nav a span::after {
+            content: '';
+            position: absolute;
+            z-index: 6;
+
+            left: 50%;
+            bottom: -15px;
+
+            width: 7px;
+            height: 7px;
+
+            background: var(--ink);
+
+            transform:
+                translateX(-50%) rotate(45deg) scale(.7);
+
+            opacity: 0;
+            transition: opacity .18s ease;
+        }
+
+        /* Hover / keyboard interaction */
+        .topbar nav a:hover,
+        .topbar nav a:focus-visible {
             color: var(--ink);
-            border-color: var(--brass);
+            outline: none;
+        }
+
+        .topbar nav a:hover::before,
+        .topbar nav a:focus-visible::before {
+            opacity: 1;
+            transform: rotate(-2deg) scale(1);
+        }
+
+        .topbar nav a:hover span::before,
+        .topbar nav a:focus-visible span::before {
+            opacity: .55;
+            transform: rotate(2deg) scale(1);
+        }
+
+        .topbar nav a:hover::after,
+        .topbar nav a:focus-visible::after {
+            opacity: 1;
+            transform:
+                translate(-50%, 0) rotate(-1deg) scale(1);
+        }
+
+        .topbar nav a:hover span::after,
+        .topbar nav a:focus-visible span::after {
+            opacity: 1;
         }
 
         /* ---------- Hero ---------- */
@@ -456,10 +592,22 @@
     <div class="topbar">
         <div class="brand">Nikitha S<span>/ dev</span></div>
         <nav>
-            <a href="#work">Work</a>
-            <a href="mailto:niki27028@gmail.com">Contact</a>
+            <a href="#work" data-bubble="work all day work all night">
+                <span>Work</span>
+            </a>
+
+            <a href="mailto:niki27028@gmail.com" data-bubble="ring ring ring">
+                <span>Contact</span>
+            </a>
+
             <a href="https://drive.google.com/file/d/1yrJnK4gqxm79n61-y9MvS_oJncdxYB5m/view?usp=sharing"
-                id="resume-link">Résumé</a>
+                id="resume-link" data-bubble="receipt of works" target="_blank" rel="noopener">
+                <span>Résumé</span>
+            </a>
+
+            <a href="https://qiita.com/stargalax" data-bubble="if projects could speak" target="_blank" rel="noopener">
+                <span>Qiita</span>
+            </a>
         </nav>
     </div>
 
